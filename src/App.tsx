@@ -1,15 +1,22 @@
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AppLayout from "./layout/AppLayout";
 
-function App() {
+import AnalyzePage from "./pages/AnalyzePage";
+import ReportPage from "./pages/ReportPage";
+import HistoryPage from "./pages/HistoryPage";
+import ComparePage from "./pages/ComparePage";
 
+export default function App() {
   return (
-    <>
-    <div>
-      <h1>JobLens</h1>
-      <p>채용 공고 리포트 생성기</p>
-    </div>      
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<AnalyzePage />} />
+          <Route path="/report" element={<ReportPage />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App;
